@@ -1,6 +1,7 @@
 name: Deploy prod-function
 permissions:
   contents: read
+  id-token: write
 
 on:
   push:
@@ -23,5 +24,6 @@ jobs:
       runtime: go126
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_CLOUD_FUNCTIONS_SA_KEY: ${{ secrets.DIGDIR_CLOUD_FUNCTIONS_SA_KEY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_CLOUD_FUNCTIONS_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_CLOUD_FUNCTIONS_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
